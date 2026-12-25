@@ -18,7 +18,7 @@ Do not put tokens or keys in this repo.
 
 1. Push this repo to GitHub.
 2. In Fadehost, create a bot, pick Node.js, and link this repo.
-3. Add `DISCORD_TOKEN` and `GROQ_API_KEY` in **Environment variables** (not in the code).
+3. Add `DISCORD_TOKEN` and `GROQ_API_KEY` in **Environment variables**. Put the name in the name box and the value in the value box (for example name `GROQ_API_KEY`, value `gsk_...`).
 4. Deploy. Fadehost runs `npm start`.
 
 ## Discord Developer Portal setup
@@ -26,14 +26,23 @@ Do not put tokens or keys in this repo.
 1. Create an application and a bot.
 2. Copy the bot token into `DISCORD_TOKEN`.
 3. Enable the **Message Content** intent on the Bot page.
-4. Invite the bot to your server with the `bot` scope and permission to read and send messages.
+4. Invite the bot to your server with the `bot` scope and these permissions:
+   - Send Messages
+   - Read Message History (needed to read earlier messages)
+   - Attach Files only if you want them (not required)
 
 ## How to talk to it
 
 - In a server, mention the bot: `@BotName hello`
 - Or send a direct message to the bot.
 
+## What it can do
+
+- Reads the last 30 messages of the channel, including messages from other people and bots. It uses them as context.
+- Can search the web with DuckDuckGo when it needs current information or is not sure. It decides this on its own.
+- Keeps answers under 2000 characters.
+
 ## Notes
 
-- The bot keeps the last 12 messages of each channel as memory.
+- Web search needs no extra key. It uses DuckDuckGo.
 - The bot follows the AI provider's rules. It is a normal chat bot.
