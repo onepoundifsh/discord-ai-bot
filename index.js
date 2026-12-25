@@ -7,9 +7,16 @@ function cleanEnv(value) {
 }
 
 const DISCORD_TOKEN = cleanEnv(process.env.DISCORD_TOKEN);
-const GROQ_API_KEY = cleanEnv(process.env.GROQ_API_KEY)
+const rawGroqKey = cleanEnv(process.env.GROQ_API_KEY)
   .replace(/^GROQ_API_KEY\s*=\s*/, '')
   .replace(/^Bearer\s+/i, '');
+const groqKeyInfo = {
+  length: rawGroqKey.length,
+  startsGsk: rawGroqKey.startsWith('gsk_'),
+  hadSpaces: /\s/.test(rawGroqKey),
+  hasEllipsis: /\.\.\./.test(rawGroqKey) || /…/.test(rawGroqKey),
+};
+const GROQ_API_KEY = rawGroqKey.replace(/\s+/g, '');
 const GROQ_MODEL = cleanEnv(process.env.GROQ_MODEL) || 'openai/gpt-oss-120b';
 const MAX_REPLY = 1900;
 const WEB_RESULTS = 5;
@@ -300,6 +307,9 @@ client.once('ready', () => {
   console.log(`Logged in as ${client.user.tag}`);
   console.log(`Groq model: ${GROQ_MODEL}`);
   console.log(`Groq key set: ${GROQ_API_KEY ? 'yes' : 'no'}`);
+  console.log(
+    `Groq key check: starts with gsk_ = ${groqKeyInfo.startsGsk}, length = ${groqKeyInfo.length}, had spaces = ${groqKeyInfo.hadSpaces}, has dots placeholder = ${groqKeyInfo.hasEllipsis}`
+  );
 });
 
 client.on('messageCreate', async (message) => {
