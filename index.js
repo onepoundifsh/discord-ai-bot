@@ -1,8 +1,12 @@
 const { Client, GatewayIntentBits, Partials } = require('discord.js');
 
-const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
-const GROQ_API_KEY = process.env.GROQ_API_KEY;
-const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+function cleanEnv(value) {
+  return (value || '').trim().replace(/^['\"]+|['\"]+$/g, '').trim();
+}
+
+const DISCORD_TOKEN = cleanEnv(process.env.DISCORD_TOKEN);
+const GROQ_API_KEY = cleanEnv(process.env.GROQ_API_KEY);
+const GROQ_MODEL = cleanEnv(process.env.GROQ_MODEL) || 'openai/gpt-oss-120b';
 const MAX_HISTORY = 12;
 const MAX_REPLY = 2000;
 
@@ -74,6 +78,8 @@ async function askGroq(channelId, userText) {
 
 client.once('ready', () => {
   console.log(`Logged in as ${client.user.tag}`);
+  console.log(`Groq model: ${GROQ_MODEL}`);
+  console.log(`Groq key set: ${GROQ_API_KEY ? 'yes' : 'no'}`);
 });
 
 client.on('messageCreate', async (message) => {
@@ -106,7 +112,8 @@ client.on('messageCreate', async (message) => {
       if (err.status === 429) {
         await message.reply('The AI is busy right now. Try again in a minute.');
       } else {
-        await message.reply('The AI is unavailable right now. Try again soon.');
+        const detail = (err.message || 'unknown error').replace(/\s+/g, ' ').slice(0, 180);
+        await message.reply(`The AI is unavailable right now. Error: ${detail}`);
       }
     } catch {}
   }
