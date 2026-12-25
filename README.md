@@ -10,7 +10,7 @@ Set these in your host (Fadehost):
 | --- | --- | --- |
 | `DISCORD_TOKEN` | Yes | Bot token from the Discord Developer Portal |
 | `GROQ_API_KEY` | Yes | API key from https://console.groq.com/keys |
-| `GROQ_MODEL` | No | Groq model name. Default: `llama-3.3-70b-versatile` |
+| `GROQ_MODEL` | No | Groq model name. Default: `openai/gpt-oss-120b` |
 
 Do not put tokens or keys in this repo.
 
@@ -18,7 +18,7 @@ Do not put tokens or keys in this repo.
 
 1. Push this repo to GitHub.
 2. In Fadehost, create a bot, pick Node.js, and link this repo.
-3. Add `DISCORD_TOKEN` and `GROQ_API_KEY`.
+3. Add `DISCORD_TOKEN` and `GROQ_API_KEY` in **Environment variables** (not in the code).
 4. Deploy. Fadehost runs `npm start`.
 
 ## Discord Developer Portal setup

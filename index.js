@@ -2,7 +2,7 @@ const { Client, GatewayIntentBits, Partials } = require('discord.js');
 
 const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
-const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 const MAX_HISTORY = 12;
 const MAX_REPLY = 2000;
 
@@ -61,7 +61,9 @@ async function askGroq(channelId, userText) {
 
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`Groq returned ${res.status}: ${body.slice(0, 300)}`);
+    const err = new Error(`Groq returned ${res.status}: ${body.slice(0, 300)}`);
+    err.status = res.status;
+    throw err;
   }
 
   const data = await res.json();
@@ -101,7 +103,7 @@ client.on('messageCreate', async (message) => {
   } catch (err) {
     console.error('Error handling message:', err.message);
     try {
-      if (err.message && err.message.includes('429')) {
+      if (err.status === 429) {
         await message.reply('The AI is busy right now. Try again in a minute.');
       } else {
         await message.reply('The AI is unavailable right now. Try again soon.');
