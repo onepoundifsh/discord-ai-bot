@@ -29,7 +29,6 @@ Do not put tokens or keys in this repo.
 4. Invite the bot to your server with the `bot` scope and these permissions:
    - Send Messages
    - Read Message History (needed to read earlier messages)
-   - Attach Files only if you want them (not required)
 
 ## How to talk to it
 
@@ -39,10 +38,12 @@ Do not put tokens or keys in this repo.
 ## What it can do
 
 - Reads the last 30 messages of the channel, including messages from other people and bots. It uses them as context.
+- Remembers each user: it keeps up to 12 short notes about each user (name, personality, likes, things they asked) and their last 8 messages with the bot. It saves these notes to `memory.json`.
 - Can search the web with DuckDuckGo when it needs current information or is not sure. It decides this on its own.
 - Keeps answers under 2000 characters.
 
 ## Notes
 
 - Web search needs no extra key. It uses DuckDuckGo.
+- `memory.json` is created at runtime. If the host deletes it on redeploy, the memory starts fresh.
 - The bot follows the AI provider's rules. It is a normal chat bot.
